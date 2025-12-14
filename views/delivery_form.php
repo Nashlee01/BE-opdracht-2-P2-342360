@@ -1,5 +1,5 @@
 <?php
-// Expects $product (array) and $message (optional) and GET params lid and pid
+// Expects $product (array), $leverancierId (int), $productId (int), and $message (optional)
 if (!isset($product)) { $product = null; }
 ?><!doctype html>
 <html>
@@ -17,12 +17,12 @@ if (!isset($product)) { $product = null; }
       <div style="color:red; border:1px solid #ccc; padding:8px; margin:8px 0;">
         <?= htmlspecialchars($message) ?>
       </div>
-      <script>setTimeout(function(){ window.location.href='?route=products&lid=<?= (int)$_GET['lid'] ?>'; }, 4000);</script>
+      <script>setTimeout(function(){ window.location.href='?route=products&lid=<?= (int)$leverancierId ?>'; }, 4000);</script>
     <?php endif; ?>
 
     <form method="post" action="?route=add_delivery">
-      <input type="hidden" name="productId" value="<?= (int)$_GET['pid'] ?>">
-      <input type="hidden" name="leverancierId" value="<?= (int)$_GET['lid'] ?>">
+      <input type="hidden" name="productId" value="<?= (int)$productId ?>">
+      <input type="hidden" name="leverancierId" value="<?= (int)$leverancierId ?>">
       <div>
         <label>Aantal producteenheden:
           <input type="number" name="aantal" required min="1" step="1">
@@ -40,7 +40,7 @@ if (!isset($product)) { $product = null; }
       </div>
       <div>
         <button type="submit">Sla op</button>
-        <a href="?route=products&lid=<?= (int)$_GET['lid'] ?>">Annuleer</a>
+        <a href="?route=products&lid=<?= (int)$leverancierId ?>">Annuleer</a>
       </div>
     </form>
   <?php endif; ?>

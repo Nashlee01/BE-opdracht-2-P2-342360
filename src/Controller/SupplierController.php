@@ -32,8 +32,17 @@ class SupplierController
         $products = $this->model->getProductsBySupplier($leverancierId);
         $product = null;
         foreach ($products as $p) {
-            if ((int)$p['ProductId'] === $productId) { $product = $p; break; }
+            if ((int)$p['ProductId'] === $productId) { 
+                $product = $p; 
+                break; 
+            }
         }
+        
+        // Make sure we have the product and leverancierId available in the view
+        $leverancierId = (int)$leverancierId;
+        $productId = (int)$productId;
+        
+        // Include the view with all required variables in scope
         require __DIR__ . '/../../views/delivery_form.php';
     }
 
